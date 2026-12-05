@@ -346,9 +346,10 @@ burn <- function(sim) {
 
   ## A fire starts only in the core (the buffer removes edge effects, it has no fires of its own): the ignition
   ## surfaces stay complete, only the starts are dropped. The fire spreads into the buffer from a core start.
+  ## `pixelID` numbers the cells of the burn grid (`tmpl`); rasterToMatchLargeELF may be on another (trimmed) grid.
   ig <- sim$ignitionsAndEscapes
   if (!is.null(sim$rasterToMatchLargeELF) && NROW(ig))
-    ig <- ig[fireSenseUtils::inELFCore(ig$pixelID, sim$rasterToMatchLargeELF), ]
+    ig <- ig[fireSenseUtils::inELFCore(ig$pixelID, sim$rasterToMatchLargeELF, grid = tmpl), ]
   ## the year's maps are drawn on every way out, burned or not: the cumulative burn map is in them too
   if (NROW(ig) == 0L || !"fireSense_spreadPredict" %in% P(sim)$whichModulesToPrepare)
     return(invisible(plotBurnMaps(sim)))
