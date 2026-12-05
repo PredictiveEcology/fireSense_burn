@@ -35,7 +35,7 @@ test_that("the core is read on the burn grid when rasterToMatchLargeELF is on an
   ## cell 8 (row 1, col 8) is in the core; on the 9-column grid it would be col 9, the buffer
   sim <- runFireSense(igRowsEsc(8L), objects = list(rasterToMatchLargeELF = large))
   expect_identical(unique(sim$burnDT$initialPixels), 8L)
-  ## cell 60 (row 6, col 10) is in the buffer; on the 9-column grid it would be col 6, the core
+  ## cell 60 (row 6, col 10) is in the buffer; on the 9-column grid it would be row 7, col 6, the core
   sim <- runFireSense(igRowsEsc(60L), objects = list(rasterToMatchLargeELF = large))
   expect_identical(NROW(sim$burnSummary), 0L)
 })
