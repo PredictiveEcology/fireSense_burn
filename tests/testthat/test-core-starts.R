@@ -28,16 +28,14 @@ test_that("a year whose only start is in the buffer burns nothing", {
   expect_identical(NROW(sim$burnSummary), 0L)
 })
 
-test_that("the core is read on the burn grid when rasterToMatchLargeELF is on another grid", {
-  ## rasterToMatchLargeELF trimmed by one column on the west (9 columns): pixelID numbers the cells of the burn
-  ## grid (10 columns), so reading it as a cell of rasterToMatchLargeELF puts the start in the wrong place
+test_that("init stops when rasterToMatchLargeELF is not on the grid of rasterToMatch", {
+  ## trimmed by one column on the west (9 columns): pixelID numbers the cells of the burn grid (10 columns)
   large <- terra::crop(toyLargeELF(), terra::ext(250, 2500, 0, 2500))
-  ## cell 8 (row 1, col 8) is in the core; on the 9-column grid it would be col 9, the buffer
-  sim <- runFireSense(igRowsEsc(8L), objects = list(rasterToMatchLargeELF = large))
+  expect_error(runFireSense(igRowsEsc(8L), objects = list(rasterToMatchLargeELF = large)),
+               "not on the grid of `rasterToMatch`")
+  ## the same map extended to the burn grid is accepted, and the core is read in the right place
+  sim <- runFireSense(igRowsEsc(8L), objects = list(rasterToMatchLargeELF = terra::extend(large, toyRTM())))
   expect_identical(unique(sim$burnDT$initialPixels), 8L)
-  ## cell 60 (row 6, col 10) is in the buffer; on the 9-column grid it would be row 7, col 6, the core
-  sim <- runFireSense(igRowsEsc(60L), objects = list(rasterToMatchLargeELF = large))
-  expect_identical(NROW(sim$burnSummary), 0L)
 })
 
 test_that("without rasterToMatchLargeELF a fire may start anywhere, as before", {

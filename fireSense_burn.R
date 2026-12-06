@@ -244,6 +244,14 @@ doEvent.fireSense_burn = function(sim, eventTime, eventType, debug = FALSE) {
       } else
         fireSenseUtils::escapeDefinitionOf(sim) # the escape definition is not used by observed polygons
 
+      ## the ELF map is read by cell number of the burn grid (`inELFCore()`), so it must be that grid;
+      ## fireSense_ELFs puts it there. Checked once here, not in each year.
+      if (!is.null(sim$rasterToMatchLargeELF) &&
+          !terra::compareGeom(sim$rasterToMatchLargeELF, sim$rasterToMatch, stopOnError = FALSE))
+        stop("fireSense_burn: `rasterToMatchLargeELF` is not on the grid of `rasterToMatch` (extent, resolution, crs), ",
+             "so cell numbers of one are other cells of the other. fireSense_ELFs makes them the same; ",
+             "a supplied `rasterToMatchLargeELF` or `rasterToMatch` must be too.")
+
       ## trying to avoid the raster warning no non-missing arguments to max
       sim$burnMap <- rast(sim$rasterToMatch)
       sim$rstCurrentBurn <- emptyBurnRaster(sim$rasterToMatch)
