@@ -66,14 +66,11 @@ test_that("observedPolygons needs firePolys", {
   expect_error(runFireSense(NULL, params = list(ignitionSource = "observedPolygons")), "firePolys")
 })
 
-test_that("a fire smaller than a pixel burns its one burnable pixel, as the fit counts it", {
+test_that("a fire covering no cell centre burns nothing, as the fit drops it", {
   ## 0.2 x 0.2 pixels at the upper-left corner of cell 56 (east block): its centre is in no cell
   small <- toyFirePolys(56L, 1L, 1, side = 0.2)
-  expect_true(all(is.na(vals(terra::rasterize(small[[1]], toyRTM()))))) # terra::rasterize() would drop it
+  expect_true(all(is.na(vals(terra::rasterize(small[[1]], toyRTM())))))  # the fit's pixels: none
   sim <- runPolygons(polys = small)
-  expect_identical(which(vals(sim$rstCurrentBurn) == 1), 56L)
-  ## on the barrier (not burnable) it burns nothing
-  sim <- runPolygons(polys = toyFirePolys(5L, 1L, 1, side = 0.2))
   expect_true(all(is.na(vals(sim$rstCurrentBurn))))
 })
 

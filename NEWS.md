@@ -1,5 +1,6 @@
 # fireSense_burn (development version)
 
+* `ignitionSource = "observedPolygons"` burns the spread fit's pixels of each fire (`fireSenseUtils::polygonCells()`, fireSenseUtils >= 0.2.3.9206): the cells whose centre is in the polygon, one fire per cell. A fire covering no cell centre now burns nothing (it burned its one pixel), and a cell under two fires of a year belongs to the last one. The fit's target sizes and the hindcast's observed sizes count the same pixels.
 * `init` stops with a message when `rasterToMatchLargeELF` is not on the grid of `rasterToMatch` (the burn grid), once, instead of each year coping with the difference. fireSense_ELFs puts them on one grid. The `inELFCore(grid = )` in `burn()` stays as a guard.
 
 * Fix: fires started in the buffer and core starts were dropped when `rasterToMatchLargeELF` is not on the burn grid (it is trimmed separately, so in some ELFs it has a different extent). `burn()` read each ignition's `pixelID`, a cell of the burn grid, as a cell of `rasterToMatchLargeELF`, so the core test looked at the wrong place. It now places the cell on the burn grid (`inELFCore(grid = )`). In the ELF 5.2.1 1986 hindcast, 34 of 276 fires started in the buffer. Results change for every ELF whose two grids differ.
