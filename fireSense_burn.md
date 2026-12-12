@@ -1,7 +1,7 @@
 ---
 title: "fireSense_burn Manual"
 subtitle: "v.0.0.0.9000"
-date: "Last updated: 2026-12-06"
+date: "Last updated: 2026-12-12"
 output:
   bookdown::html_document2:
     toc: true
