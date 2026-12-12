@@ -18,7 +18,7 @@ defineModule(sim, list(
   citation = list("citation.bib"),
   documentation = list("README.md", "fireSense_burn.Rmd"), ## same file
   reqdPkgs = list("data.table", "httr2", "PredictiveEcology/SpaDES.core@development (>= 3.0.4)",
-                  "PredictiveEcology/fireSenseUtils@development (>= 0.2.3.9192)", # 9192: polygonCells(); 9190: modelledFires(); 9168: escapeProbPerIgnition(); 9162: linearLinkProb(), smooth links (#229); 9138: powerLawShape
+                  "PredictiveEcology/fireSenseUtils@development (>= 0.2.3.9206)", # 9206: polygonCells() takes the spread fit's pixels (fireSenseUtils#223); 9192: polygonCells(); 9190: modelledFires(); 9168: escapeProbPerIgnition(); 9162: linearLinkProb(), smooth links (#229); 9138: powerLawShape
                   "ggplot2", "ggspatial", "PredictiveEcology/reproducible@development",
                   "PredictiveEcology/SpaDES.tools@development (>= 2.2.0.9004)", "terra"),
   loadOrder = list(after = c("fireSense_ignitionPredict", "fireSense_spreadPredict")),
@@ -434,9 +434,9 @@ recordBurn <- function(sim, spreadState, tmpl) {
 #' The burnable pixels of a year's observed fires
 #'
 #' For `ignitionSource = "observedPolygons"`. Keeps the year's polygons of the modelled causes and drops prescribed
-#' burns (`fireSenseUtils::modelledFires()`; every size, not only escapes) and takes the pixels they touch with
-#' `fireSenseUtils::polygonCells()`, the lookup the fit's `burnableHa` uses (a polygon smaller than a pixel burns its
-#' one pixel). A pixel under several polygons goes to the lowest polygon number. Only flammable pixels
+#' burns (`fireSenseUtils::modelledFires()`; every size, not only escapes) and takes their pixels with
+#' `fireSenseUtils::polygonCells()`, the spread fit's pixels (cells whose centre is in a polygon, one fire per cell, the
+#' last polygon's; a polygon covering no cell centre burns nothing, as the fit drops it). Only flammable pixels
 #' (`flammableRTM` above 0) are kept. `YEAR` may be text; `NULL` elements of the list are dropped.
 #'
 #' @param firePolys Annual fire polygons (a list of `SpatVector`s, or one) with `YEAR` and `FIRECAUS`.
